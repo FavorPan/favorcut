@@ -1,0 +1,28 @@
+name: FavorCut CI
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: apps/library/package-lock.json
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: apps/library
+      - run: python -m unittest discover -s tests
+      - run: node tests/test_review_timeline.cjs
+      - run: python scripts/check_public_text.py --pattern '/[U]sers/' --pattern 'fred-fu\.com' --pattern 'n[j]rhts2kvv-star'
+      - run: npm run build
+        working-directory: apps/library

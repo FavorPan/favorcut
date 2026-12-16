@@ -1,0 +1,2 @@
+// FavorCut 2.5 distribution: curated-v2-20261018
+import React from 'react';import {Composition,registerRoot,useCurrentFrame} from 'remotion';import {RebuiltBChartStage} from './RebuiltBChartStage';const C=({number}:{number:number})=><RebuiltBChartStage number={number} frame={useCurrentFrame()}/>;registerRoot(()=><>{[[69,510],[75,960]].map(([number,duration])=><Composition key={number} id={'B'+String(number).padStart(3,'0')} component={C} width={1920} height={1080} fps={60} durationInFrames={duration} defaultProps={{number}}/>)}</>);

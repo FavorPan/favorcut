@@ -1,0 +1,2 @@
+// FavorCut 2.5 distribution: curated-v2-20261018
+import React from 'react';import {Composition,registerRoot,useCurrentFrame} from 'remotion';import {RebuiltBTypeFailure} from './RebuiltBTypeFailure';const C=({number}:{number:number})=><RebuiltBTypeFailure number={number} frame={useCurrentFrame()}/>;registerRoot(()=><>{[26,74].map(number=><Composition key={number} id={'B'+String(number).padStart(3,'0')} component={C} width={1920} height={1080} fps={60} durationInFrames={480} defaultProps={{number}}/>)}</>);
