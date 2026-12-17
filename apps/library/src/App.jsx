@@ -32,7 +32,11 @@ export default function App() {
     : null;
   useEffect(() => {
     const controller = new AbortController();
-    fetch("/api/design-system", { signal: controller.signal }).then((r) => (r.ok ? r : fetch("./data/design-system.json", { signal: controller.signal })))
+    fetch("/api/design-system", { signal: controller.signal }).then((r) =>
+      r.ok && (r.headers.get("content-type") || "").includes("application/json")
+        ? r
+        : fetch("./data/design-system.json", { signal: controller.signal }),
+    )
       .then((r) => {
         if (!r.ok) throw Error("参考库未连接。基础规范仍可使用。");
         return r.json();
@@ -71,7 +75,7 @@ export default function App() {
     setSelectedId(id);
   };
   const fontCSS = (data?.typography?.faces || [])
-    .filter((face) => face.available && face.url?.startsWith("/api/"))
+    .filter((face) => face.available && (face.url?.startsWith("/api/") || face.url?.startsWith("./fonts/")))
     .map((face) => `@font-face{font-family:${JSON.stringify(face.family)};src:url(${JSON.stringify(face.url)});font-weight:${face.weight};font-style:${face.style || "normal"};font-display:swap;}`)
     .join("");
   return (
