@@ -154,6 +154,13 @@ small {
   gap: 12px;
   margin: 0 9px 38px;
 }
+.site-brand-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  flex-shrink: 0;
+  display: block;
+}
 .site-brand strong {
   display: block;
   font-size: 20px;

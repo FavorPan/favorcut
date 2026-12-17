@@ -100,6 +100,13 @@ export default function App() {
             navigate("library");
           }}
         >
+          <img
+            className="site-brand-icon"
+            src="./assets/favicon.png"
+            alt=""
+            width="36"
+            height="36"
+          />
           <span>
             <strong>FavorCut</strong>
             <small>视觉参考库</small>

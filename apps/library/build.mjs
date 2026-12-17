@@ -29,8 +29,16 @@ await build({
   legalComments: "linked",
   metafile: false,
 });
+await fs.copyFile(
+  path.join(root, "src/favicon.png"),
+  path.join(outdir, "assets/favicon.png"),
+);
+await fs.copyFile(
+  path.join(root, "src/favicon.png"),
+  path.join(outdir, "favicon.png"),
+);
 await fs.writeFile(
   path.join(outdir, "index.html"),
-  `<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff"><title>FavorCut · 视觉组件库</title><link rel="stylesheet" href="./assets/app.css"></head><body><div id="root"></div><script type="module" src="./assets/app.js"></script></body></html>`,
+  `<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff"><title>FavorCut · 视觉组件库</title><link rel="icon" type="image/png" href="./assets/favicon.png"><link rel="apple-touch-icon" href="./assets/favicon.png"><link rel="stylesheet" href="./assets/app.css"></head><body><div id="root"></div><script type="module" src="./assets/app.js"></script></body></html>`,
 );
 console.log("Built FavorCut Library:", outdir);
