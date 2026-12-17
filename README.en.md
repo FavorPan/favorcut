@@ -1,16 +1,76 @@
 <div align="center">
 
+<img src="docs/assets/banner-en.jpg" alt="FavorCut — AI Agent-Driven Motion Video Workflow" width="100%" />
+
 # FavorCut
 
 ### Turn spoken scripts into polished 16:9 & 9:16 Remotion motion videos with AI Agents.
 
 Black & White Surfaces · Classic Tech Blue (`#2563EB` / `#60A5FA`) · 16:9 Landscape & 9:16 Vertical · 101 Curated Remotion Components · Local ASR
 
-[Quick Start](#quick-start) · [Agent Skills](#agent-skills) · [中文](README.md)
+[Component Previews](#component-previews) · [Quick Start](#quick-start) · [Agent Skills](#agent-skills) · [中文](README.md)
 
 </div>
 
 **FavorCut** is an open-source AI video production workflow for creators and developers. Hand your spoken script, voiceover, and screen recordings to any coding agent (Claude Code / Codex / Cursor / Antigravity) to run local ASR, rough-cut audio, select Remotion motion components, review keyframes, and render finished videos.
+
+## Component Previews
+
+Built with **101 curated** black/white tactile UI + Classic Tech Blue Remotion components. Below are 9 representative frame previews (launch the local library viewer to explore all motion previews and source code):
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="library/previews/component_curated-v2-103-01-v2.jpg" alt="103-01-v2 Card Scatter & Central Focus" width="100%" />
+      <br />
+      <sub><b>103-01-v2</b> · Card Scatter & Central Focus</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/assets/previews/103-03-v2.jpg" alt="103-03-v2 Dark Window Workflow Dashboard" width="100%" />
+      <br />
+      <sub><b>103-03-v2</b> · Dark Window Workflow Dashboard</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/assets/previews/l81-r006-v2.jpg" alt="L81-R006-v2 Multi-Modal Input Hub" width="100%" />
+      <br />
+      <sub><b>L81-R006-v2</b> · Multi-Modal Input Hub</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <img src="docs/assets/previews/x015-v2.jpg" alt="X015-v2 3-Column Feature Cards" width="100%" />
+      <br />
+      <sub><b>X015-v2</b> · 3-Column Feature Cards</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="library/previews/component_curated-v2-n044-v2.jpg" alt="N044-v2 Floating AI Prompt Bar" width="100%" />
+      <br />
+      <sub><b>N044-v2</b> · Floating AI Prompt Bar</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/assets/previews/l81-t08.jpg" alt="L81-T08 Staggered Mobile UI Cascade" width="100%" />
+      <br />
+      <sub><b>L81-T08</b> · Staggered Mobile UI Cascade</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <img src="docs/assets/previews/l81-c005.jpg" alt="L81-C005 Tree Category Branching" width="100%" />
+      <br />
+      <sub><b>L81-C005</b> · Tree Category Branching</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="library/previews/component_library-new10-x023.jpg" alt="X023 Tilted Depth-of-Field Menu" width="100%" />
+      <br />
+      <sub><b>X023</b> · Tilted Depth-of-Field Menu</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="library/previews/component_news-keyword-match-cut.jpg" alt="NMC01 Editorial Keyword Match-Cut" width="100%" />
+      <br />
+      <sub><b>NMC01</b> · Editorial Keyword Match-Cut</sub>
+    </td>
+  </tr>
+</table>
 
 ## Highlights
 

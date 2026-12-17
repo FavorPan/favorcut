@@ -1,16 +1,76 @@
 <div align="center">
 
+<img src="docs/assets/banner-zh.jpg" alt="FavorCut — AI Agent 驱动的动态视频工作流" width="100%" />
+
 # FavorCut
 
 ### 用 AI Agent，把口播稿变成高质感横屏 / 竖屏动态视频。
 
 黑白实体界面 · 经典科技蓝 (`#2563EB` / `#60A5FA`) · 16:9 横屏 & 9:16 竖屏双画幅 · 101 个精选 Remotion 组件 · 本地免费 ASR
 
-[快速开始](#快速开始) · [Agent Skill 使用](#使用-agent-skill) · [横竖屏规范](#双画幅与抖音安全区规范) · [English](README.en.md)
+[画面预览](#画面预览) · [快速开始](#快速开始) · [Agent Skill 使用](#使用-agent-skill) · [横竖屏规范](#双画幅与抖音安全区规范) · [English](README.en.md)
 
 </div>
 
 **FavorCut** 是一套面向创作者与开发者的开源 AI 视频制作工作流：把口播稿、录音和素材交给任意编程 Agent（Claude Code / Codex / Cursor / Antigravity），自动完成语音转字幕、口误粗剪、组件选型、关键帧确认与 Remotion 动画渲染输出。
+
+## 画面预览
+
+内置 **101 个** 黑白实体界面 + 经典科技蓝 Remotion 动态组件，以下为 9 个典型组件画面预览（启动本地视觉库可浏览全部动效与源码）：
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="library/previews/component_curated-v2-103-01-v2.jpg" alt="103-01-v2 资料卡散开与中央聚焦" width="100%" />
+      <br />
+      <sub><b>103-01-v2</b> · 资料卡散开与中央聚焦</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/assets/previews/103-03-v2.jpg" alt="103-03-v2 深色窗口业务框架补入" width="100%" />
+      <br />
+      <sub><b>103-03-v2</b> · 深色窗口业务框架补入</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/assets/previews/l81-r006-v2.jpg" alt="L81-R006-v2 多模态输入汇聚" width="100%" />
+      <br />
+      <sub><b>L81-R006-v2</b> · 多模态输入汇聚</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <img src="docs/assets/previews/x015-v2.jpg" alt="X015-v2 三列产品特性卡片" width="100%" />
+      <br />
+      <sub><b>X015-v2</b> · 三列产品特性卡片</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="library/previews/component_curated-v2-n044-v2.jpg" alt="N044-v2 浮起式 AI 对话输入框" width="100%" />
+      <br />
+      <sub><b>N044-v2</b> · 浮起式 AI 对话输入框</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/assets/previews/l81-t08.jpg" alt="L81-T08 移动端多屏错峰展开" width="100%" />
+      <br />
+      <sub><b>L81-T08</b> · 移动端多屏错峰展开</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <img src="docs/assets/previews/l81-c005.jpg" alt="L81-C005 树状分类分支展开" width="100%" />
+      <br />
+      <sub><b>L81-C005</b> · 树状分类分支展开</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="library/previews/component_library-new10-x023.jpg" alt="X023 倾斜景深目录滚动" width="100%" />
+      <br />
+      <sub><b>X023</b> · 倾斜景深目录滚动</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="library/previews/component_news-keyword-match-cut.jpg" alt="NMC01 新闻关键词快闪匹配" width="100%" />
+      <br />
+      <sub><b>NMC01</b> · 新闻关键词快闪匹配</sub>
+    </td>
+  </tr>
+</table>
 
 ## 核心特性
 
