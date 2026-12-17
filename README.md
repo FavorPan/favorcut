@@ -8,7 +8,7 @@
 
 黑白实体界面 · 经典科技蓝 (`#2563EB` / `#60A5FA`) · 16:9 横屏 & 9:16 竖屏双画幅 · 101 个精选 Remotion 组件 · 本地免费 ASR
 
-[画面预览](#画面预览) · [快速开始](#快速开始) · [Agent Skill 使用](#使用-agent-skill) · [横竖屏规范](#双画幅与抖音安全区规范) · [English](README.en.md)
+[在线组件库](https://favorcut.favorhub.top) · [画面预览](#画面预览) · [快速开始](#快速开始) · [Agent Skill 使用](#使用-agent-skill) · [横竖屏规范](#双画幅与抖音安全区规范) · [English](README.en.md)
 
 </div>
 
@@ -16,7 +16,7 @@
 
 ## 画面预览
 
-内置 **101 个** 黑白实体界面 + 经典科技蓝 Remotion 动态组件，以下为 9 个典型组件画面预览（启动本地视觉库可浏览全部动效与源码）：
+内置 **101 个** 黑白实体界面 + 经典科技蓝 Remotion 动态组件，以下为 9 个典型组件画面预览（前往 **[在线组件库](https://favorcut.favorhub.top)** 或启动本地视觉库可浏览全部动效与源码）：
 
 <table>
   <tr>
@@ -80,7 +80,7 @@
   - `9:16 (1080×1920)`：内置实测 **抖音 / TikTok / Shorts L 型安全区**（顶部 `230px` 导航栏避让、右下 `y: 840~1460` 互动列 `170px` 避让、底部 `460px` 文案/BGM 避让）与连续数字人画中画布局。
 - **101 个本地精选 Remotion 组件库**：零会员墙、零外部账号依赖，全部本地源码可检可改，内置蓝白重渲预览。
 - **开箱即用的本地 ASR & 音频粗剪**：内置基于 `faster-whisper` 的词级字幕脚本 (`scripts/asr_transcribe.py`) 与交互式审片台 (`skills/audio-subtitle-roughcut`)。
-- **纯静态在线展示站**：`apps/library` 支持本地预览与静态构建，可 0 成本直接部署到 Cloudflare Pages / GitHub Pages。
+- **在线组件展示站**：直接访问 [favorcut.favorhub.top](https://favorcut.favorhub.top)，也支持本地运行 `apps/library` 浏览全部动效与源码。
 
 ## 快速开始
 
@@ -135,15 +135,6 @@ python3 scripts/catalog.py --id SP024 --full
 | 右侧上半区 | `y: 230 ~ 840px`（仅留 `60px`） | 无遮挡，适合放数字人圆框画中画或角标 |
 | 右侧下半区 | `y: 840 ~ 1460px`（避让 `170px`） | 头像、点赞、评论、收藏、转发互动列 |
 | 底部禁区 | `y: 1460 ~ 1920px`（高 `460px`） | 作者名、文案、话题、BGM 与底部导航栏（挂锚点/购物袋建议 `560px`） |
-
-## 静态部署在线展示站（Cloudflare Pages）
-
-```bash
-python3 scripts/export_static_site.py
-# 输出目录：apps/library/dist/（包含静态 JSON 与渲染好的蓝白预览素材）
-```
-
-将 `apps/library/dist` 直接上传或绑定到 Cloudflare Pages 即可零服务器成本托管。
 
 ## 致谢与许可
 

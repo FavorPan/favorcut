@@ -8,7 +8,7 @@
 
 Black & White Surfaces · Classic Tech Blue (`#2563EB` / `#60A5FA`) · 16:9 Landscape & 9:16 Vertical · 101 Curated Remotion Components · Local ASR
 
-[Component Previews](#component-previews) · [Quick Start](#quick-start) · [Agent Skills](#agent-skills) · [中文](README.md)
+[Live Showcase](https://favorcut.favorhub.top) · [Component Previews](#component-previews) · [Quick Start](#quick-start) · [Agent Skills](#agent-skills) · [中文](README.md)
 
 </div>
 
@@ -16,7 +16,7 @@ Black & White Surfaces · Classic Tech Blue (`#2563EB` / `#60A5FA`) · 16:9 Land
 
 ## Component Previews
 
-Built with **101 curated** black/white tactile UI + Classic Tech Blue Remotion components. Below are 9 representative frame previews (launch the local library viewer to explore all motion previews and source code):
+Built with **101 curated** black/white tactile UI + Classic Tech Blue Remotion components. Below are 9 representative frame previews (visit the **[Live Showcase](https://favorcut.favorhub.top)** or launch the local library viewer to explore all motion previews and source code):
 
 <table>
   <tr>
@@ -80,7 +80,7 @@ Built with **101 curated** black/white tactile UI + Classic Tech Blue Remotion c
   - `9:16 (1080×1920)` with built-in **Douyin / TikTok / Shorts L-shaped safe zone** (`VERTICAL_SAFE_ZONE` in `theme.ts`) and continuous avatar PiP support.
 - **101 Curated Local Remotion Components**: Zero paywalls or external account dependencies; 98+ pre-rendered blue/white MP4 & JPG previews ready out of the box.
 - **Local Word-Level ASR & Audio Rough-Cut**: Built-in `scripts/asr_transcribe.py` (`faster-whisper`) and interactive review UI (`skills/audio-subtitle-roughcut`).
-- **Zero-Backend Static Showcase**: Export `apps/library/dist/` with `python3 scripts/export_static_site.py` and deploy directly to Cloudflare Pages or GitHub Pages.
+- **Online Component Showcase**: Browse live at [favorcut.favorhub.top](https://favorcut.favorhub.top), or run `apps/library` locally to explore all previews and source code.
 
 ## Quick Start
 

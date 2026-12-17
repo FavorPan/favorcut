@@ -319,7 +319,7 @@ export function Library({
       <Heading page="library" />
       <section className="release-notice" aria-label="FavorCut 视觉库">
         <strong>FavorCut · 黑白蓝动效组件库（兼容 16:9 横屏 &amp; 9:16 竖屏）</strong>
-        <p>所有组件已完成经典科技蓝 (#2563EB / #60A5FA) 主题清洗，点击预览动画并在详情中查看/复制 Remotion 源码。</p>
+        <p>点击预览动画并在详情中查看/复制 Remotion 源码。</p>
       </section>
       <section className="scenario-picker" aria-label="按使用场景筛选">
         <div className="scenario-groups" role="group" aria-label="内容类型">
