@@ -4,6 +4,7 @@ import { useCuration } from "./Curation.jsx";
 import { Typography } from "./FoundationPages.jsx";
 import { Library } from "./ReferenceLibrary.jsx";
 import { Guidelines } from "./Guidelines.jsx";
+import { LayoutPage } from "./LayoutPage.jsx";
 const validPages = new Set(groups.flatMap(g => g.items.map(x => x[0])));
 const initialPage = () => {
   const key = location.hash.slice(1);
@@ -166,7 +167,8 @@ export default function App() {
             </p>
           )}
           {page === "typography" && <Typography data={reviewedData} onReference={(id) => navigate("library", id)} />}
-          {["principles", "surfaces", "layout"].includes(page) && <Guidelines page={page} />}
+          {["principles", "surfaces"].includes(page) && <Guidelines page={page} />}
+          {page === "layout" && <LayoutPage data={reviewedData} />}
           {page === "library" && (
             <Library
               curation={curation}
