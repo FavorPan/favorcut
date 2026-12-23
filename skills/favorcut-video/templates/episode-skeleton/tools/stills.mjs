@@ -30,7 +30,7 @@ try {
   await Promise.all([...new Set(jobs.map((j) => j.id))].map(async (id) => { comps[id] = await selectComposition({ serveUrl, id }); }));
   await Promise.all([1, 2, 3, 4].map(worker));
 } finally {
-  // 120 期：每次 bundle() 都在系统临时目录留一份几百 MB 的打包，不删会越攒越多（10-14 攒到 60GB 把系统盘写满）
+  // 清理本次 bundle() 在系统临时目录生成的打包缓存，防止长期积累撑满磁盘
   fs.rmSync(serveUrl, { recursive: true, force: true });
 }
 console.log(`rendered ${i} stills to ${outDir}`);

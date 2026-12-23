@@ -12,7 +12,7 @@ export type SmileySubtitleProps = {
   maxWidth?: number;
 };
 
-const fontFamily = 'FredSmileySans';
+const fontFamily = 'FavorCutSmileySans';
 let fontPromise: Promise<void> | undefined;
 
 const loadFont = () => fontPromise ?? (fontPromise = (async () => {

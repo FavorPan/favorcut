@@ -100,6 +100,24 @@ python3 scripts/library_server.py
 
 浏览器打开 [http://127.0.0.1:3061/design/](http://127.0.0.1:3061/design/) 浏览全部组件与源码。
 
+### 3 分钟跑通首个双画幅示例（零账号 / 零 GPU）
+
+```bash
+cd examples/hello-favorcut && npm install && cd ../..
+python3 examples/hello-favorcut/scripts/run_demo.py
+```
+
+一条命令即可在 `examples/hello-favorcut/out/` 生成 **16:9 横屏 + 9:16 竖屏** 两条示例成片与安全区质检拼图（详见 [`examples/hello-favorcut/README.md`](examples/hello-favorcut/README.md)）。
+
+### 通用本地剧集 CLI（母带 / 对齐 / 渲染 / 质检）
+
+```bash
+python3 scripts/ep.py init my-episode --aspect 16:9
+python3 scripts/master_voiceover.py my-episode/audio/raw my-episode/audio/mastered
+python3 scripts/build_timing.py --script my-episode/script.json --audio-dir my-episode/audio/mastered --out my-episode/remotion/src/timing.json
+python3 scripts/qa_episode.py my-episode/out/final.mp4
+```
+
 ### 本地语音转词级字幕（可选）
 
 ```bash

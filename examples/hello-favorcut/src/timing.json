@@ -1,0 +1,143 @@
+{
+  "episode": "hello-favorcut",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "totalSeconds": 12.7,
+  "totalFrames": 381,
+  "rawSegments": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "duration": 3.6,
+      "audioFile": "audio/S01.wav"
+    },
+    {
+      "id": "S02",
+      "start": 3.8,
+      "duration": 4.2,
+      "audioFile": "audio/S02.wav"
+    },
+    {
+      "id": "S03",
+      "start": 8.2,
+      "duration": 4.0,
+      "audioFile": "audio/S03.wav"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S01",
+      "title": "开场主视觉",
+      "pipMode": "none",
+      "alignMode": "silence",
+      "start": 0.0,
+      "duration": 3.8,
+      "speechDuration": 3.6,
+      "cues": [
+        0.0,
+        1.964
+      ],
+      "lines": [
+        {
+          "index": 0,
+          "start": 0.0,
+          "end": 1.964,
+          "text": "一套口播脚本，自动生成横竖双版动态视频"
+        },
+        {
+          "index": 1,
+          "start": 1.964,
+          "end": 3.6,
+          "text": "黑白实体界面，搭配经典科技蓝聚焦"
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "title": "三大核心能力",
+      "pipMode": "none",
+      "alignMode": "silence",
+      "start": 3.8,
+      "duration": 4.4,
+      "speechDuration": 4.2,
+      "cues": [
+        0.0,
+        1.989
+      ],
+      "lines": [
+        {
+          "index": 0,
+          "start": 0.0,
+          "end": 1.989,
+          "text": "内置 101 个本地组件与双画幅响应母版"
+        },
+        {
+          "index": 1,
+          "start": 1.989,
+          "end": 4.2,
+          "text": "原生适配 16:9 横屏与 9:16 抖音 L 型安全区"
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "title": "工程化交付",
+      "pipMode": "none",
+      "alignMode": "silence",
+      "start": 8.2,
+      "duration": 4.5,
+      "speechDuration": 4.0,
+      "cues": [
+        0.0,
+        1.8
+      ],
+      "lines": [
+        {
+          "index": 0,
+          "start": 0.0,
+          "end": 1.8,
+          "text": "零云端依赖，本地完成对齐、渲染与自动质检"
+        },
+        {
+          "index": 1,
+          "start": 1.8,
+          "end": 4.0,
+          "text": "现在就开始制作你的第一条 FavorCut 视频"
+        }
+      ]
+    }
+  ],
+  "subtitles": [
+    {
+      "startSeconds": 0.0,
+      "endSeconds": 1.964,
+      "text": "一套口播脚本，自动生成横竖双版动态视频"
+    },
+    {
+      "startSeconds": 1.964,
+      "endSeconds": 3.6,
+      "text": "黑白实体界面，搭配经典科技蓝聚焦"
+    },
+    {
+      "startSeconds": 3.8,
+      "endSeconds": 5.789,
+      "text": "内置 101 个本地组件与双画幅响应母版"
+    },
+    {
+      "startSeconds": 5.789,
+      "endSeconds": 8.0,
+      "text": "原生适配 16:9 横屏与 9:16 抖音 L 型安全区"
+    },
+    {
+      "startSeconds": 8.2,
+      "endSeconds": 10.0,
+      "text": "零云端依赖，本地完成对齐、渲染与自动质检"
+    },
+    {
+      "startSeconds": 10.0,
+      "endSeconds": 12.2,
+      "text": "现在就开始制作你的第一条 FavorCut 视频"
+    }
+  ]
+}

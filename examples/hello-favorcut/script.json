@@ -1,0 +1,36 @@
+{
+  "episode": "hello-favorcut",
+  "title": "FavorCut 双画幅动态视频工作流示例",
+  "fps": 30,
+  "gapSeconds": 0.2,
+  "tailSeconds": 0.5,
+  "segments": [
+    {
+      "id": "S01",
+      "title": "开场主视觉",
+      "durationSeconds": 3.6,
+      "display_lines": [
+        "一套口播脚本，自动生成横竖双版动态视频",
+        "黑白实体界面，搭配经典科技蓝聚焦"
+      ]
+    },
+    {
+      "id": "S02",
+      "title": "三大核心能力",
+      "durationSeconds": 4.2,
+      "display_lines": [
+        "内置 101 个本地组件与双画幅响应母版",
+        "原生适配 16:9 横屏与 9:16 抖音 L 型安全区"
+      ]
+    },
+    {
+      "id": "S03",
+      "title": "工程化交付",
+      "durationSeconds": 4.0,
+      "display_lines": [
+        "零云端依赖，本地完成对齐、渲染与自动质检",
+        "现在就开始制作你的第一条 FavorCut 视频"
+      ]
+    }
+  ]
+}

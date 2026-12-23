@@ -60,9 +60,8 @@ export function createReviewServer({baseDir=base}={}) {
     const currentRecords = {...feedback.versions[version]?.records};
     for (const scene of data.scenes) {
       if (currentRecords[scene.stableId]) continue;
-      // 2026-10-12 Fred: a new version keeps the last judgment (choice and direction
-      // selection) of this scene, while its text and images stay in that older
-      // version and are shown as history. Inherited choices are labelled, never a new approval.
+      // New versions keep the previous judgment (choice and direction selection) for this scene,
+      // while its text and images stay in that older version as history. Inherited choices are labelled, never a new approval.
       const previous = Object.entries(feedback.versions)
         .filter(([key,bucket])=>key!==version && bucket.view===view)
         .map(([key,bucket])=>({key,record:bucket.records[scene.stableId]}))

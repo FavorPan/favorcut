@@ -100,6 +100,24 @@ python3 scripts/library_server.py --port 3061
 
 Open [http://127.0.0.1:3061/design/](http://127.0.0.1:3061/design/) to browse previews and source code.
 
+### 3-Minute Dual-Aspect Hello World (Zero API / Zero GPU)
+
+```bash
+cd examples/hello-favorcut && npm install && cd ../..
+python3 examples/hello-favorcut/scripts/run_demo.py
+```
+
+Generates both `16:9` and `9:16` demo videos plus automated safe-zone QA contact sheets in `examples/hello-favorcut/out/`.
+
+### Local Episode Pipeline CLI
+
+```bash
+python3 scripts/ep.py init my-episode --aspect 16:9
+python3 scripts/master_voiceover.py my-episode/audio/raw my-episode/audio/mastered
+python3 scripts/build_timing.py --script my-episode/script.json --audio-dir my-episode/audio/mastered --out my-episode/remotion/src/timing.json
+python3 scripts/qa_episode.py my-episode/out/final.mp4
+```
+
 ## Agent Skills
 
 - Main video production skill: [`skills/favorcut-video/SKILL.md`](skills/favorcut-video/SKILL.md)

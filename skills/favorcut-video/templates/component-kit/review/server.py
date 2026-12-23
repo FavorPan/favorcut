@@ -40,7 +40,7 @@ def build_items(project, renders, catalog_path):
             item['replaces'] = old.get('label') if isinstance(old, dict) else old
             item['note'] = old.get('note', '') if isinstance(old, dict) else ''
             entry = catalog.get(item['replaces'])
-            # replaces.json 可写 video：用 Fred 实际看过的那一版（如字体/紫色修订版），否则用 catalog 登记的成片
+            # replaces.json 可写 video：优先展示修订后确认的版本，否则用 catalog 登记的成片
             path = (old.get('video') if isinstance(old, dict) else None) or (entry and entry.get('media', {}).get('path'))
             if path and Path(path).is_file():
                 media['old-' + r['id']] = Path(path)

@@ -1,10 +1,10 @@
 # 新组件制作说明（每个制作者都按这份做）
 
-本工程由 `component_kit.py new` 生成：Remotion 4.0.515，1920×1080，60fps。
-- 固定规则：Skill 根目录的 `DESIGN.md` 第 2 节；
+本工程由 `component_kit.py new` 生成，默认使用 FavorCut 经典科技蓝设计系统（支持 16:9 横屏 `1920×1080` 与 9:16 竖屏 `1080×1920`）。
+- 视觉与安全区规范：Skill 根目录的 `DESIGN.md`；
 - 流程：`references/new-component-workflow.md`；
 - 动效写法：`references/motion-craft.md`（必读，写动作前先看）；
-- 质量标杆：`assets/reference-code/fred-native-16-20261012/source/src/components/T05c-RewriteLine.tsx`，以及同目录的 `previews/T05c-RewriteLine.mp4`。
+- 现有组件参考：通过 `python3 scripts/catalog.py --query "<视觉动作>"` 检索 `library/catalog.json` 中的已入库组件及源码。
 
 ## 开始前
 
@@ -31,6 +31,6 @@
 
 1. `npx tsc --noEmit` 通过。
 2. `component_kit.py lint <工程>`：errors 必须为空，warnings 逐条确认。
-3. `component_kit.py sheet <工程> <ID>`：用 Read 逐张看检查图，按 DESIGN.md 第 6 节检查。发现问题就改，再出图再看，直到达到 T05c 的水准。
+3. `component_kit.py sheet <工程> <ID>`：逐张检查关键帧构图与安全区，发现问题即改直到阅读清晰、节奏稳定。
 4. 写一份更长、一份更短的文案 JSON，用 `sheet --props <json> --tag long` 再出图，确认不溢出、不叠字、主文字读得清。
 5. 交付时列出每条的：ID、一句话变化、主要 props、用到的真实素材（复制后路径 + 原始路径）、看过的帧、已知局限。MP4 不在本地渲染，最后统一走云端渲染。

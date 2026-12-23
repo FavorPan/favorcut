@@ -31,7 +31,7 @@ def package(output):
         for name, path, _ in entries:
             archive.write(path, 'favorcut-video/' + name)
         archive.writestr('README.md', 'FavorCut BGM capability supplement\n\n'
-                         'Use your own BGM with --bgm. No Fred music or machine binding is included.\n'
+                         'Use your own BGM with --bgm. No owner music or machine binding is included.\n'
                          'Requires Python 3 and FFmpeg/FFprobe; no paid API or upload.\n'
                          'See favorcut-video/references/background-music.md.\n')
         archive.writestr('manifest.json', json.dumps({'schemaVersion': 1,

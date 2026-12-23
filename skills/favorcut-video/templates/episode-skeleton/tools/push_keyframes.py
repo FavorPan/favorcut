@@ -1,7 +1,7 @@
-"""把关键帧推进本期审看前端（<期>/03_制作过程/review-app，页面代码来自 Skill 的 templates/review-app）。116 期定型。
-- 首次运行：从 Skill 的 templates/review-app 拷页面代码（server.mjs / index.html / app.js / style.css / final.*），不拷 114 的意见和数据。
+"""把关键帧推进本期审看前端（<期>/03_制作过程/review-app，页面代码来自 Skill 的 templates/review-app）。
+- 首次运行：从 Skill 的 templates/review-app 复制页面代码（server.mjs / index.html / app.js / style.css / final.*）。
 - 每次运行：按 src/timing.json + keyframes/plan/Sxx.json + keyframes/<dir>/Sxx_tt.tt.png 重写 review.json（改前自动备份），
-  同时写一份最小 manifest（审看服务器校验它的 sha256）。Fred 已写的意见在 feedback.json，不动。
+  同时写一份最小 manifest（审看服务器校验它的 sha256）。已保存的审片意见在 feedback.json 中自动保留。
 用法：python3 tools/push_keyframes.py [keyframes/v1]
 启动：node ../../review-app/server.mjs 8160   （只监听 127.0.0.1）"""
 import hashlib, json, os, pathlib, shutil, sys, time
@@ -9,7 +9,8 @@ import hashlib, json, os, pathlib, shutil, sys, time
 V = pathlib.Path(__file__).resolve().parents[1]
 WORK = V.parents[1]                                   # 03_制作过程
 APP = WORK / 'review-app'
-SRC_APP = pathlib.Path('/absolute/favorcut/skills/favorcut-video/templates/review-app')
+REPO_ROOT = pathlib.Path(os.environ.get('FAVORCUT_ROOT', str(pathlib.Path(__file__).resolve().parents[5])))
+SRC_APP = REPO_ROOT / 'skills/favorcut-video/templates/review-app'
 KF = (V / (sys.argv[1] if len(sys.argv) > 1 else 'keyframes/v1')).resolve()
 PLAN = V / 'keyframes/plan'
 E = json.loads((V / 'episode.json').read_text())
