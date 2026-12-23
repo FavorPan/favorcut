@@ -25,12 +25,13 @@ const MODES = [
   ["media", "全屏媒体"],
 ];
 
+// 优先选用无自带角标的全画幅铺满素材，避免与顶层 FavorCut 品牌角标重叠
 const MEDIA_REFERENCES = [
-  "remake:9f907122-a240-4e79-8682-9404df4200bb",
-  "remake:41038f87-c9f4-442b-ad5f-70c691f21475",
-  "remake:library-round2-04",
+  "component:news-keyword-match-cut",
   "clip:ep99-selected-s05",
 ];
+
+const BAKED_BRAND_MEDIA_IDS = new Set(["clip:ep99-selected-s05"]);
 
 // 与 skills/favorcut-video/templates/component-kit/src/kit/theme.ts 严格保持同一事实源
 const V_SAFE = {
@@ -581,14 +582,20 @@ export function LayoutPage({ data, children }) {
               </div>
             )}
 
-            {/* 默认显示的 FavorCut 矢量品牌角标 */}
-            {brandOn && (
-              <FavorCutBrandBadge
-                dark={tone === "dark"}
-                onMedia={mode === "media"}
-                className={isVertical ? "is-vertical-pos" : "is-landscape-pos"}
-              />
-            )}
+            {/* 默认显示的 FavorCut 矢量品牌角标（若当前 16:9 演示视频自带烧录角标则避免重复叠放） */}
+            {brandOn &&
+              !(
+                mode === "media" &&
+                !isVertical &&
+                media &&
+                BAKED_BRAND_MEDIA_IDS.has(mediaItem?.id)
+              ) && (
+                <FavorCutBrandBadge
+                  dark={tone === "dark"}
+                  onMedia={mode === "media"}
+                  className={isVertical ? "is-vertical-pos" : "is-landscape-pos"}
+                />
+              )}
 
             {/* 自适应字幕层 */}
             {subtitleOn && subtitleText.trim() && (
