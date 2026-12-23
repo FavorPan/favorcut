@@ -16,7 +16,7 @@ This repository contains **FavorCut**, an open-source AI video production workfl
 - Canvas light: `#FFFFFF`, Dark surface: `#19191C`, Dark window: `#212123` / `#161618`
 - Primary accent (on light): `#2563EB`
 - Bright accent (on dark / black pill): `#60A5FA`
-- Brand corner badge is optional (`brand={false}` by default in `Frame`).
+- Brand corner badge displays FavorCut by default (`brand={true}` in `Frame`, pass `brand={false}` to hide or `brandSrc` to customize).
 
 ## Useful Commands
 

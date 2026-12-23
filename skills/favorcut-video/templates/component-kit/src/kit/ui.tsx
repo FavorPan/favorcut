@@ -9,35 +9,78 @@ import { S, VERTICAL_SAFE_ZONE, mix } from './theme';
 export const useT = () => useCurrentFrame() / useVideoConfig().fps;
 
 let fontsReady: Promise<void> | undefined;
-const FACES: [string, number, string][] = [
-  [S.body, 500, 'fonts/MiSans-Medium.otf'],
-  [S.body, 600, 'fonts/MiSans-Semibold.otf'],
-  [S.body, 900, 'fonts/MiSans-Heavy.otf'],
-  [S.display, 400, 'fonts/RuiZi.ttf'],
-  [S.mono, 600, 'fonts/SourceCodePro-Semibold.otf'],
-  [S.kai, 400, 'fonts/LXGWWenKai-Regular.ttf'],
+const FACES: [string, number, string[]][] = [
+  [S.body, 500, ['fonts/MiSans-Medium.otf']],
+  [S.body, 600, ['fonts/MiSans-Semibold.otf']],
+  [S.body, 900, ['fonts/MiSans-Heavy.otf']],
+  [S.display, 400, ['fonts/RuiZi.ttf']],
+  [S.mono, 600, ['fonts/SourceCodePro-Semibold.ttf', 'fonts/SourceCodePro-Semibold.otf']],
+  [S.kai, 400, ['fonts/LXGWWenKai-Regular.ttf']],
 ];
 export function Fonts() {
   useLayoutEffect(() => {
     const handle = delayRender('FavorCut local font files');
-    fontsReady ??= Promise.all(FACES.map(async ([family, weight, path]) => {
-      const face = new FontFace(family, `url(${staticFile(path)})`, { weight: String(weight) });
-      await face.load();
-      (document.fonts as unknown as { add: (f: FontFace) => void }).add(face);
+    fontsReady ??= Promise.all(FACES.map(async ([family, weight, paths]) => {
+      let lastErr: unknown;
+      for (const path of paths) {
+        try {
+          const face = new FontFace(family, `url(${staticFile(path)})`, { weight: String(weight) });
+          await face.load();
+          (document.fonts as unknown as { add: (f: FontFace) => void }).add(face);
+          return;
+        } catch (err) {
+          lastErr = err;
+        }
+      }
+      throw lastErr;
     })).then(() => undefined);
     fontsReady.then(() => continueRender(handle)).catch((e) => cancelRender(e));
   }, []);
   return null;
 }
 
-// 可选品牌角标：16:9 位于右上安全区，9:16 位于顶部禁区下方（y=248）左侧
-export function Brand({ dark = false, vertical = false }: { dark?: boolean; vertical?: boolean }) {
+// 默认 FavorCut 品牌角标：标志性斜切播放键徽标 + 双色字标（16:9 右上角，9:16 顶部安全区左侧）；传 src 时可替换为自定义 PNG
+export function Brand({ dark = false, vertical = false, src }: { dark?: boolean; vertical?: boolean; src?: string }) {
+  const gradId = React.useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const pos: CSSProperties = vertical
-    ? { left: VERTICAL_SAFE_ZONE.left, top: VERTICAL_SAFE_ZONE.top + 18, width: 220, height: 54 }
-    : { left: dark ? 1554.5 : 1549.5, top: dark ? 41 : 36, width: dark ? 335 : 345.5, height: dark ? 75 : 85 };
-  return <Img src={staticFile(dark ? 'brand/dark.png' : 'brand/light.png')} style={{
-    position: 'absolute', ...pos, objectFit: 'contain', zIndex: 900,
-  }} />;
+    ? { left: VERTICAL_SAFE_ZONE.left, top: VERTICAL_SAFE_ZONE.top + 20, width: 220, height: 54 }
+    : { right: 60, top: 36, width: 260, height: 64 };
+
+  if (src) {
+    return (
+      <Img
+        src={staticFile(src)}
+        style={{ position: 'absolute', ...pos, objectFit: 'contain', zIndex: 900 }}
+      />
+    );
+  }
+
+  const iconStart = dark ? S.accentDark : S.accent;
+  const iconEnd = dark ? '#3B82F6' : '#1D4ED8';
+  const playFill = dark ? '#141418' : '#FFFFFF';
+  const favorFill = dark ? '#FFFFFF' : S.ink;
+  const cutFill = dark ? S.accentDark : S.accent;
+
+  return (
+    <div style={{ position: 'absolute', ...pos, zIndex: 900, pointerEvents: 'none' }}>
+      <svg width="100%" height="100%" viewBox="0 0 264 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id={`fc-g-${gradId}`} x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor={iconStart} />
+            <stop offset="100%" stopColor={iconEnd} />
+          </linearGradient>
+        </defs>
+        <rect x="2" y="2" width="60" height="60" rx="15" fill={`url(#fc-g-${gradId})`} />
+        <path d="M21 17.5C21 15.6 23.1 14.4 24.7 15.4L40.4 24.7L21 41.2V17.5Z" fill={playFill} />
+        <path d="M44.2 27.1L50.8 31.1C52.3 32 52.3 34.2 50.8 35.1L42.8 39.9L36.7 33.8L44.2 27.1Z" fill={playFill} />
+        <path d="M22.8 45.3L33.5 36.2L39.4 42.1L24.8 50.7C23.1 51.7 21 50.5 21 48.5V47.1C21 46.4 21.7 45.8 22.8 45.3Z" fill={playFill} />
+        <text x="74" y="44.5" fontFamily={S.body} fontSize="37" fontWeight="900" letterSpacing="-1.2">
+          <tspan fill={favorFill}>Favor</tspan>
+          <tspan fill={cutFill}>Cut</tspan>
+        </text>
+      </svg>
+    </div>
+  );
 }
 
 // 开发调试用 9:16 抖音 L 型安全区辅助线
@@ -50,9 +93,9 @@ export function VerticalSafeGuide() {
   </div>;
 }
 
-// 兼容 16:9 (1920×1080) 与 9:16 (1080×1920) 的逻辑舞台；brand 默认 false（可按需开启）
-export function Frame({ children, brand = false, dark = false, background, showSafeGuide = false }: {
-  children: React.ReactNode; brand?: boolean; dark?: boolean; background?: string; showSafeGuide?: boolean;
+// 兼容 16:9 (1920×1080) 与 9:16 (1080×1920) 的逻辑舞台；brand 默认 true（显示 FavorCut 角标，传 brand={false} 可隐藏）
+export function Frame({ children, brand = true, brandSrc, dark = false, background, showSafeGuide = false }: {
+  children: React.ReactNode; brand?: boolean; brandSrc?: string; dark?: boolean; background?: string; showSafeGuide?: boolean;
 }) {
   const { width, height } = useVideoConfig();
   const isVertical = height > width;
@@ -65,7 +108,7 @@ export function Frame({ children, brand = false, dark = false, background, showS
     <Fonts />
     <div style={{ position: 'absolute', width: stageW, height: stageH, transform: `scale(${width / stageW})`, transformOrigin: '0 0', overflow: 'hidden' }}>
       {children}
-      {brand && <Brand dark={dark} vertical={isVertical} />}
+      {brand && <Brand dark={dark} vertical={isVertical} src={brandSrc} />}
       {isVertical && showSafeGuide && <VerticalSafeGuide />}
     </div>
   </AbsoluteFill>;

@@ -35,7 +35,7 @@ metadata:
   - 右侧上半区 `y: 230~840px` 仅需 `60px` 边距（适合数字人圆框画中画或品牌角标）；
   - 右侧下半区 `y: 840~1460px` 避让 `170px` 互动按钮列；
   - 底部 `1460~1920px`（高 `460px`）避让作者名、文案、BGM 与底部导航栏（带挂链/购物袋时预留 `560px`）。
-- 品牌角标在 `Frame` 中默认关闭（`brand={false}`），用户可按需传 `brand={true}` 并替换 `public/brand/light.png` / `dark.png`。
+- 品牌角标在 `Frame` 中默认开启并显示 FavorCut 矢量角标（`brand={true}`），用户可按需传 `brand={false}` 隐藏或传 `brandSrc` 替换为自定义 Logo。
 
 ## 按内容快速检索组件
 
