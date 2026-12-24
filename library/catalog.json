@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "design": {
-    "markdown": "# FavorCut 视频设计语言\n\n核心风格：**黑白实体界面、文字主导、经典科技蓝聚焦、按内容连续变化的动效**，原生兼容 **16:9 横屏** 与 **9:16 竖屏**。\n\n代码唯一事实源：[`templates/component-kit/src/kit`](templates/component-kit/src/kit)（`theme.ts` 与 `ui.tsx`）。\n\n## 1. 视觉规范（颜色、表面、阴影）\n\n| 项目 | 固定值 | 边界 |\n| :--- | :--- | :--- |\n| 画布底 | 纯白 `#FFFFFF`。整屏深底用于快过渡、章节页或深色结尾（`<Frame dark>`） | 不用灰大底、灰卡片堆层次 |\n| 黑面 | `#19191C`（黑胶囊、黑卡、正文墨色 `S.dark` / `S.ink`） | 同一镜不混用多套黑色 |\n| 深窗口 | 体 `#212123`，标题栏 `#161618`，圆角 36，三点依次 `#2563EB`、`#aaa`、`#eee`（`MacWindow`） | 真实软件截图保留原样，不硬套假窗 |\n| 白面 / 卡片 | 白底，圆角 24，软阴影 `0 16px 25px 0 rgba(0,0,0,.1333)`，**无描边**（`Surface`） | 靠软阴影建立层级 |\n| 黑胶囊 | 实心 `#19191C`，全圆角，右下投影 `30px 22px 25px #0005`（`Pill`） | 长文先分组，不塞细长胶囊 |\n| **主题蓝** | **浅底主蓝 `#2563EB`**（对比度 5.17:1），**深底亮蓝 `#60A5FA`**（对比度 7.52:1），使用 `accentOn(dark)` | 只给当前关键词、选中态、窗口首点与点击环；不铺整屏彩色、不画多余框线 |\n| 次级灰 | `#6C6C72`（说明）、`#A3A3AB`（弱辅助） | 主文字不用灰 |\n| 局部聚焦 | `Spotlight({ rects, amount })` 压暗背景 0.6，原亮度突出目标区 | 替代黑框、蓝框和整屏发灰模糊 |\n\n## 2. 双画幅排版与安全区\n\n### 2.1 16:9 横屏（1920×1080 逻辑舞台）\n- `Frame` 自动按 `width / 1920` 缩放到 1080p / 4K60。\n- 可选角标（默认关闭 `brand={false}`）：浅底 `left 1549.5, top 36, 345.5×85`；深底 `1554.5, 41, 335×75`。\n- 主视频窗：`1800×1013.56 @ (60, 33.22)`，圆角 24（4K 为双倍）。\n\n### 2.2 9:16 竖屏（1080×1920 逻辑舞台 · L 型安全区）\n- **顶部禁区 `0~230px`**：状态栏 + 平台顶栏（关注/推荐/搜索）。品牌角标与数字人画中画均置于 `y ≥ 240px`。\n- **左侧留边 `0~60px`**。\n- **右侧分两段**：\n  - 上半区 `y: 230~840px` 仅需 `60px` 边距，适合放置连续数字人画中画（如 `160×160` 圆框）或顶部标题；\n  - 下半区 `y: 840~1460px` 必须避让右侧 `170px` 互动按钮列（头像/点赞/评论/收藏/转发）。\n- **底部禁区 `1460~1920px`（高 `460px`）**：作者名、文案、话题、BGM 与底栏；带锚点/购物袋时预留 `560px`。字幕底边建议位于 `y ≤ 1440px`。\n\n## 3. 字体与动效曲线\n\n- **字体职责**：正文 `MiSans Medium 500`、重点/标题 `MiSans Heavy 900`、胶囊大字 `锐字真言 400`、代码 `Source Code Pro Semibold 600`、手写 `霞鹜文楷 400`、字幕 `得意黑`。均设置 `fontSynthesis: 'none'`。\n- **动效曲线**：\n  - `p()`：`bezier(.22, 1, .36, 1)` ease-out 主入场；\n  - `settle()`：无过冲平滑落定（默认首选）；\n  - `q()`：smoothstep 对象搬移与聚焦；\n  - `wipe()`：`bezier(.65, 0, .2, 1)` 章节擦出；\n  - `quintic()`：相机推拉（移动 ~0.6s，停稳阅读 0.85–1.65s）。\n- **音效**：单主动作配一声，音量 ≤ 0.5；`gather` / `scroll` / `ding` / `notify` 全片限量 1–2 次（未传 `keep` 时自动降级为 `woosh` / `pop`）。\n",
-    "sha256": "4a60a0e5b1feb461bdd0ee48b414753ad27c1c6a6187be578ac39c4c8613b90a",
+    "markdown": "# FavorCut 视频设计语言\n\n核心风格：**黑白实体界面、文字主导、经典科技蓝聚焦、按内容连续变化的动效**，原生兼容 **16:9 横屏** 与 **9:16 竖屏**。\n\n代码唯一事实源：[`templates/component-kit/src/kit`](templates/component-kit/src/kit)（`theme.ts` 与 `ui.tsx`）。\n\n## 1. 视觉规范（颜色、表面、阴影）\n\n| 项目 | 固定值 | 边界 |\n| :--- | :--- | :--- |\n| 画布底 | 纯白 `#FFFFFF`。整屏深底用于快过渡、章节页或深色结尾（`<Frame dark>`） | 不用灰大底、灰卡片堆层次 |\n| 黑面 | `#19191C`（黑胶囊、黑卡、正文墨色 `S.dark` / `S.ink`） | 同一镜不混用多套黑色 |\n| 深窗口 | 体 `#212123`，标题栏 `#161618`，圆角 36，三点依次 `#2563EB`、`#aaa`、`#eee`（`MacWindow`） | 真实软件截图保留原样，不硬套假窗 |\n| 白面 / 卡片 | 白底，圆角 24，软阴影 `0 16px 25px 0 rgba(0,0,0,.1333)`，**无描边**（`Surface`） | 靠软阴影建立层级 |\n| 黑胶囊 | 实心 `#19191C`，全圆角，右下投影 `30px 22px 25px #0005`（`Pill`） | 长文先分组，不塞细长胶囊 |\n| **主题蓝** | **浅底主蓝 `#2563EB`**（对比度 5.17:1），**深底亮蓝 `#60A5FA`**（对比度 7.52:1），使用 `accentOn(dark)` | 只给当前关键词、选中态、窗口首点与点击环；不铺整屏彩色、不画多余框线 |\n| 次级灰 | `#6C6C72`（说明）、`#A3A3AB`（弱辅助） | 主文字不用灰 |\n| 局部聚焦 | `Spotlight({ rects, amount })` 压暗背景 0.6，原亮度突出目标区 | 替代黑框、蓝框和整屏发灰模糊 |\n\n## 2. 双画幅排版与安全区\n\n### 2.1 16:9 横屏（1920×1080 逻辑舞台）\n- `Frame` 自动按 `width / 1920` 缩放到 1080p / 4K60。\n- 品牌角标（默认开启 `brand={true}`，显示 FavorCut 切割播放矢量角标）：16:9 位于右上 `right: 60, top: 36, 260×64`；9:16 位于左上安全区 `left: 60, top: 250, 220×54`。传 `brand={false}` 可隐藏或 `brandSrc` 自定义图片。\n- 画中画（PiP）：横竖画幅统一使用 `196×196` 正圆框（16:9 位于右下 `(1664, 824)`，9:16 位于右上安全区 `(824, 250)`）。\n- 主视频窗：`1800×1013.56 @ (60, 33.22)`，圆角 24（4K 为双倍）。\n\n### 2.2 9:16 竖屏（1080×1920 逻辑舞台 · L 型安全区）\n- **顶部禁区 `0~230px`**：状态栏 + 平台顶栏（关注/推荐/搜索）。品牌角标与数字人画中画均置于 `y ≥ 240px`。\n- **左侧留边 `0~60px`**。\n- **右侧分两段**：\n  - 上半区 `y: 230~840px` 仅需 `60px` 边距，适合放置连续数字人画中画（默认 `196×196` 圆框）或顶部标题；\n  - 下半区 `y: 840~1460px` 必须避让右侧 `170px` 互动按钮列（头像/点赞/评论/收藏/转发）。\n- **底部禁区 `1460~1920px`（高 `460px`）**：作者名、文案、话题、BGM 与底栏；带锚点/购物袋时预留 `560px`。字幕底边建议位于 `y ≤ 1440px`。\n\n## 3. 字体与动效曲线\n\n- **字体职责**：正文 `MiSans Medium 500`、重点/标题 `MiSans Heavy 900`、胶囊大字 `锐字真言 400`、代码 `Source Code Pro Semibold 600`、手写 `霞鹜文楷 400`、字幕 `得意黑`。均设置 `fontSynthesis: 'none'`。\n- **动效曲线**：\n  - `p()`：`bezier(.22, 1, .36, 1)` ease-out 主入场；\n  - `settle()`：无过冲平滑落定（默认首选）；\n  - `q()`：smoothstep 对象搬移与聚焦；\n  - `wipe()`：`bezier(.65, 0, .2, 1)` 章节擦出；\n  - `quintic()`：相机推拉（移动 ~0.6s，停稳阅读 0.85–1.65s）。\n- **音效**：单主动作配一声，音量 ≤ 0.5；`gather` / `scroll` / `ding` / `notify` 全片限量 1–2 次（未传 `keep` 时自动降级为 `woosh` / `pop`）。\n",
+    "sha256": "016949077389b2df9647e079bbdc886e34a5555919bc3ff18b5a45e6d1e37d71",
     "status": "ready",
     "reuseMarkdown": "# 组件复用能力地图\n\n本文件帮助设计与实现时判断：当前参考可以直接传参数、组合基础能力，还是需要复制场景后适配。它不是另一份批准台账；实际取舍仍以 `preferred-motion/catalog.json` 为准，`keep` 不代表接口成熟度相同。\n\n当前库是“可组合基元＋少数完整参数组件＋部分可换媒体场景＋准确场景快照”的混合库。下面描述已存在的接口，不表示全部组件已统一为 FavorCut 设计系统。\n\n当前新增的 Library 新 10 期 52 条当前可用成片及源码按表达关系归档在[已确认场景实现分类索引](library.md)。这里的分类是用途，下面的四类是源码可改造程度，两者可以同时使用。\n\n## 四类实际复用能力\n\n| 类别 | 当前真实例子 | 调用时能改变什么 | 仍需处理什么 |\n| --- | --- | --- | --- |\n| 可组合基元 | SoftSurface、TranscriptSelection、BranchFocus、ObjectHandoff、FrostedFocus | 内容、位置、选中项、动作时间或聚焦程度 | 本期构图、字体、内容容量、字幕避让与整体节奏 |\n| 完整参数组件 | PromptSend | 文案、建议项、字号、宽高、镜头焦点、秒数cue、主题 | 中文长句和新场景适配后的实际可读性与进出场 |\n| 部分参数化场景 | Clip038；BatchA中的Clip014、Clip015、Clip025等 | 横竖媒体路径或media数组 | 原轨迹、固定时间、媒体播放与入口参数传递 |\n| 准确场景快照 | HighlighterSweep；EP99的Decisions、Routing | 原样参考；部分仅开放时间或背景 | 本期文案、数量、尺寸、cue与相邻交接通常要改源码 |\n\n这是能力分类，不是四档画面质量。准确快照可以是很好的参考，参数很多的组件也需要实际审看。\n\n## 1. 可组合基元：可以支持原创，但不替代设计\n\n源码：[ContentMotion.tsx](../../favorcut-remake/assets/content-motion/ContentMotion.tsx)，时间状态：[motion-state.mjs](../../favorcut-remake/assets/content-motion/motion-state.mjs)。\n\n- `SoftSurface`：`box`指定位置和尺寸，`fill/radius/shadow/style`控制表面；内容由`children`提供。\n- `TranscriptSelection`：接收完整`lines`、字符范围`selection`及字号/颜色，适合在原文中标出准确部分。\n- `WaveformTrack`：接收真实归一化波形、总时长、播放位置和选区；不替调用方生成声音证据。\n- `BranchFocus`：接收起点、目标区域、选中项以及展开/聚焦时间；调用方提供节点内容与位置。\n- `ExpandReturn`、`SlotReplace`、`ObjectHandoff`：分别提供区域展开归位、按cue替换内容、对象移动中的内容交接。\n- `FocusStage`、`FrostedFocus`、`ContentClip`、`ViewportMask`：提供前后景聚焦、内容裁切或遮罩能力。\n\n这些组件可以组成新画面；“有分支组件”不等于已经设计好本句的分支关系。先确定对象、因果、阅读对象与出口，再选择所需基元。\n\n[现有manifest](../../favorcut-remake/assets/content-motion/manifest.json)明确记录：未获新视觉认可、未证明与原参考完整动态一致。字体、输出时钟、几何及字幕运动包络仍是调用方责任。\n\n## 2. 完整参数组件：优先利用已有接口\n\n正例：[PromptSend](../../favorcut-remake/assets/preferred-motion/sources/previews-v2/src/components/snap-prompt-send.tsx)。\n\n- 内容参数包括`text/placeholder/chips`；所有这些文字均可由本期提供。\n- 几何参数包括`width/fieldHeight/fontSize/chipFontSize/radius`；内部`layoutFor`按文字测量和建议项换行重新计算面板。\n- 时间参数包括输入、揭示、镜头切入切出、鼠标接近与点击等秒数cue；使用当前composition的实际fps。\n- 字体、主题、强调色、镜头焦点和速度已有接口，不必从描述重写整套输入动画。\n\n默认值仍来自其参考画面。换成本期内容后检查长句、中文字体、空建议项、不同数量与字幕区域；不能把接口存在当成新片同质量证明。\n\n## 3. 部分参数化：换素材与换动作是两件事\n\n[Clip038](../assets/reference-code/library-remakes-20260916/purple/src/Clip038.tsx)接收`landscape/portrait`，但容器运动从原始逐帧轨迹读取；它没有因此成为任意时长的媒体接力组件。\n\n[BatchA](../assets/reference-code/library-remakes-20260916/purple/src/BatchA.tsx)多段已有`media`接口；具体镜头的数量、入点、文字和动作限制仍按源码核对。\n\n- [原入口](../assets/reference-code/library-remakes-20260916/purple/src/index.tsx)的`scaleScene`未透传props；只给旧Composition传`inputProps`不会自动替换内容，应在本期入口直接调用组件或明确透传。\n- [共享Media](../assets/reference-code/library-remakes-20260916/purple/src/Media.tsx)按后缀识别视频，时长来自素材表，缺省会按5秒循环且静音。真实操作录屏须明确有效范围、循环和音轨，不能沿用演示假设。\n- 改分辨率可保留逻辑画布后等比缩放；改fps或口播时长，需要重新映射轨迹和事件，不能只改Composition配置。\n\n更多具体边界见[新增Library场景实现选型](library.md)，不把本批接口推定成整库统一接口。\n\n## 4. 场景快照：保留动作关系，再改本期内容\n\n- [HighlighterSweep](../../favorcut-remake/assets/preferred-motion/sources/previews-v2/src/components/talk-highlighter-sweep.tsx)：固定报告文字、960×540舞台与30fps时钟；目前的`hostSrc`参数未用于替换正文。\n- [EP99 Decisions](../assets/episode-code/ep99-selected-20260921/s20/src/DecisionFlow.tsx)与[Routing](../assets/episode-code/ep99-selected-20260921/s21/src/DecisionFlow.tsx)：开放帧数和部分背景，Jev/Codex文案、判断数量、位置与切换时刻仍是本期实例。\n\n这类源适合保留原动作顺序、视觉重心和进出关系后适配。先复制到本期，再提取真正要换的字段；不得在冻结原版或硬链接上直接修改。\n\n## 固定尺寸缩放不等于内容重排\n\n| 情况 | 实际改变 | 本期检查 |\n| --- | --- | --- |\n| 逻辑舞台等比缩放 | 整体画面尺寸，内部比例通常保持 | 当前画幅是否合适，字幕与角标是否另处于最终画布层 |\n| 内容重排 | 文案变长、数量变化后重新计算宽高、行数或位置 | 阅读顺序、字阶、留白和动作路径是否仍成立 |\n| 时钟适配 | 根据录音改变建立、强调、停稳、退出的时刻 | 过程是否完整，停留是否够读，接缝是否接住真实尾态 |\n\n[Shotcraft DesignStage](../../favorcut-remake/assets/preferred-motion/sources/previews-v2/src/dependencies/Shotcraft/demos/_fixtures/Motion.tsx)提供设计坐标缩放，不能自动解决更多文字；PromptSend的`layoutFor`才包含针对自身内容的重排。两者能力不能混称。\n\n## 目前尚未统一的公共合同\n\n当前不是“完全没有公共代码”，而是公共代码分布在不同来源内部：\n\n- [Snap主题](../../favorcut-remake/assets/preferred-motion/sources/previews-v2/src/dependencies/Snapcn/registry/snap-cn-ui/core/theme.ts)与[动作参数](../../favorcut-remake/assets/preferred-motion/sources/previews-v2/src/dependencies/Snapcn/registry/snap-cn-ui/core/motion.ts)服务Snap组件；其默认暖白与蓝色不是自动适用的FavorCut全局配色。\n- Shotcraft、content-motion及EP99各有时间函数与样式数值。秒数、归一化进度、固定帧和测量轨迹并存，调用前必须明确当前时钟。\n- 已登记[准确字体与职责](typography.md)，仍没有一套覆盖所有来源的统一字体/字阶/表面/间距/强调色tokens，也没有统一的内容容量、字幕避让和首尾状态接口。\n\n设计规则可以指导如何选择与适配；后续若建立公共主题或时钟适配层，应保留参考片段身份与原实现，不为统一接口重写全部原库。\n\n## 下一轮优先抽象的表达（建议，尚未新增实现）\n\n| 高频表达 | 现有起点 | 优先抽出哪些变化 |\n| --- | --- | --- |\n| 输入、发送、反馈接管 | PromptSend | 本期文案、秒数cue、输入与结果的交接状态 |\n| 对象展开、筛选与职责分工 | BranchFocus、EP99 Decisions / Routing | 节点与关系、选中项、数量、cue、读取与收束阶段 |\n| 媒体轮换、横竖让位与聚焦 | Clip038、ObjectHandoff、FrostedFocus | 媒体身份、有效范围、逻辑画布、进出状态、可读停留 |\n| 完整原文阅读与重点推进 | TranscriptSelection、HighlighterSweep | 原文/字符范围、长行布局、聚焦cue、阅读保持与下一焦点 |\n\n只在真实新内容需要时逐项抽象，并用长短文字、不同数量、真实媒体与字幕验证短样；不预先为所有参考创造一套大框架。\n\n本文件没有新增React实现，没有覆盖原始库，没有宣布任何新组合已达到95/99期认可质量。准确原版、参数能力、技术验证与新片视觉认可继续分别记录。\n\n## 规范站入口\n\n本地规范站：[FavorCut 设计规范](http://127.0.0.1:3061/design/)。源码与构建说明在项目 `tools/fred-motion-picker/design-system/README.md`；设计原则、可操作演示、完整视觉库、准确源码与取舍管理在站内统一完成，不外跳旧前端。资料投影保持只读，用户主动点击保留、不要或撤销时写入既有复看记录；不另建批准台账，不直接改写正式 catalog 或删除源素材。\n\n站内静态与 Remotion 动态演示是新实现，只说明当前能力，不是95/99/100期批准成片，也不继承参考片段视觉认可。站点源码与历史媒体、字体、API实际数据分离；独立构建不代表素材或第三方代码可开源。本轮仅本地使用，未发布或外发。\n",
     "reuseSha256": "b33482516008fcf34768316b959051cd08593cf4b35b128bf7ba69d257882764"
@@ -656,7 +656,9 @@
         "kept": "中央问题落定，蓝色问号",
         "changeLog": null
       },
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": true
     },
     {
       "id": "component:curated-v2-103-03-v2",
@@ -813,7 +815,9 @@
         "kept": "黑窗“持续带教”打字与上移缩小、“不止整理一份文档”、框架入场、新资料卡飞入面板并淡出、“工作流程”格变紫（唯一保留的蓝色选中）、面板左移放宽、两行依次聚焦、“跟着我的节奏”收尾的全部时间点与缓动；标题里的蓝色字（直接补入 / 我的节奏）、窗口三点、右上角 FavorCut 角标（原片层，未动）。",
         "changeLog": "/absolute/project"
       },
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": true
     },
     {
       "id": "component:curated-v2-107-01-v2",
@@ -969,7 +973,9 @@
         "kept": "卡片让位→黑窗“200 美元 值得继续掏吗？”",
         "changeLog": null
       },
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": true
     },
     {
       "id": "component:curated-v2-109-05-v2",
@@ -1121,7 +1127,9 @@
         "kept": "大字窗口（0.8 缩放）、三行 205px 大字、箭头入场和逐行下移、右上角标。",
         "changeLog": "/absolute/project"
       },
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": true
     },
     {
       "id": "component:curated-v2-e14-v2",
@@ -1281,7 +1289,9 @@
         "kept": "白细框圈局部 → 连线生长 → 圆形/方形/胶囊特写弹出的放大镜关系与时间点；各镜头的左右切换、主图/缩略图互换的布局动画；特写窗口的尺寸、裁切和位置关系（相机统一放大）；结尾两图并排、“FavorCut · 创作素材 / 组件素材”揭示和 0.82 收缩；开头 0.5s 提示词窗退出；素材与文案。",
         "changeLog": "/absolute/project"
       },
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": false
     },
     {
       "id": "component:curated-v2-l81-b009-v2",
@@ -1441,7 +1451,9 @@
         "kept": "逐字入场、窗口虚化、参数从原位飞到中线并回位的动作与几何不动",
         "changeLog": "/absolute/project"
       },
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": true
     },
     {
       "id": "component:curated-v2-l81-b014-v2",
@@ -1599,7 +1611,9 @@
         "kept": "气泡接力的位置、宽度、入退场（含横向模糊入场）和结尾黑胶囊“声音记忆”的动作不动",
         "changeLog": "/absolute/project"
       },
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": true
     },
     {
       "id": "component:curated-v2-l81-b018-v2",
@@ -1735,7 +1749,9 @@
         "kept": "开场黑色斜转载体和四条白线、胶囊位置/尺寸/移动、“随时记录”紫字胶囊、真实画面推入、蓝色大字“本地整理”的进出、空胶囊（原版就是空的）、Source Han Heavy 字体（400 声明的 Heavy 文件，不合成）。",
         "changeLog": "/absolute/project"
       },
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": true
     },
     {
       "id": "component:curated-v2-l81-b020-v2",
@@ -1881,7 +1897,9 @@
         "kept": "单张竖图 → 漫画右入 → 三卡并列 → 11 张向左滑轨 → 六格二行组合的全部位置、时间和顺序，卡片尺寸、圆角、阴影，其余 9 张图片/视频。",
         "changeLog": "/absolute/project"
       },
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": false
     },
     {
       "id": "component:curated-v2-l81-b035-v2",
@@ -2026,7 +2044,9 @@
         "kept": "四台手机依次滑入、并列、各自滚动的位置/尺寸/时序，背景模糊轨迹。",
         "changeLog": "/absolute/project"
       },
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": false
     },
     {
       "id": "component:curated-v2-l81-b042-v2",
@@ -2161,7 +2181,9 @@
         "kept": "窗口位置/尺寸/上移、三词阶梯位置和淡入、文字投影、纸卡划入交接。",
         "changeLog": "/absolute/project"
       },
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": true
     },
     {
       "id": "component:curated-v2-l81-b066-v2",
@@ -2308,7 +2330,9 @@
         "kept": "竖卡尺寸/间距/滑轨位置轨道、逐张亮起的压暗曲线与时间点（暗部仍按原透明度压在未亮的卡上，亮起效果同样明显）、第 2/3 张卡的推近镜头、视频循环。",
         "changeLog": "/absolute/project"
       },
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": false
     },
     {
       "id": "component:curated-v2-l81-b074-v2",
@@ -2454,7 +2478,9 @@
         "kept": "黑色入场形变、三张卡依次翻出、标签出现、整屏放大结尾的时间线和位置；三个标签仍是蓝色字（字号 80px）。",
         "changeLog": "/absolute/project"
       },
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": false
     },
     {
       "id": "component:curated-v2-l81-c002-v2",
@@ -2590,7 +2616,9 @@
         "kept": "起点圆点 → 3×6 胶囊矩阵的生长、胶囊尺寸（铺满画面）、逐字显现、字体（Noto Sans SC 可变字重 900）。",
         "changeLog": "/absolute/project"
       },
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": true
     },
     {
       "id": "component:curated-v2-l81-r001-v2",
@@ -2744,7 +2772,9 @@
         "kept": "大字放大并以字形遮罩交接到日历窗、画圈时序、尺寸位置不动；700/800 字重本就映射到 Semibold/Heavy 实体文件，未改",
         "changeLog": "/absolute/project"
       },
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": true
     },
     {
       "id": "component:curated-v2-l81-r005-v2",
@@ -2900,7 +2930,9 @@
         "kept": "分叉线三条、尺寸位置、逐字出现时序、模糊转场全部不动",
         "changeLog": "/absolute/project"
       },
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": true
     },
     {
       "id": "component:curated-v2-l81-r006-v2",
@@ -3046,7 +3078,9 @@
         "kept": "四个文件类型图标黑卡、竖线连线、胶囊标签、合并成“Codex 上下文”六边形卡的全部动作与尺寸不动",
         "changeLog": "/absolute/project"
       },
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": true
     },
     {
       "id": "component:curated-v2-l81-r028-v2",
@@ -3205,7 +3239,9 @@
         "kept": "参考图卷入黑卡",
         "changeLog": null
       },
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": false
     },
     {
       "id": "component:curated-v2-l81-r033-v2",
@@ -3351,7 +3387,9 @@
         "kept": "六格作品缩退、圆点→胶囊→竖图轨道、结尾网页交接全部不动",
         "changeLog": "/absolute/project"
       },
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": false
     },
     {
       "id": "component:curated-v2-n006-v2",
@@ -3513,7 +3551,9 @@
         "kept": "编辑器背景与失焦、圆点 → 六格黑块散开、鼠标点击、第一格放大接管、正文逐字打出节奏、文字投影。",
         "changeLog": "/absolute/project"
       },
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": true
     },
     {
       "id": "component:curated-v2-n008-v2",
@@ -3695,7 +3735,9 @@
         "kept": "商品固定、问题窗、角色词滚入、四卡展开的接力动作与时序不动；角色词（内容研究员/撰稿师/设计师）的蓝色 retriage 未列为问题，保留未改",
         "changeLog": "/absolute/project"
       },
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": false
     },
     {
       "id": "component:curated-v2-n044-v2",
@@ -3887,7 +3929,9 @@
         "kept": "0–0.8s 两张商品大图飞入并压成附件的动作与时间；窗口模糊、抬起、下拉、选“专家”、逐字输入（每秒 160 字）、光标移到发送键的顺序和时间点；蓝色“专家”字和蓝色发送键；文案。",
         "changeLog": "/absolute/project"
       },
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": true
     },
     {
       "id": "component:curated-v2-n045-v2",
@@ -4057,7 +4101,9 @@
         "kept": "三张错峰上退 → 两张对照入场 → 重置的时间线、位置、尺寸、背景窗口全部不变。素材本来就是 FavorCut 第 102 期作品（ep102-asset-*），不需要换。",
         "changeLog": "/absolute/project"
       },
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": false
     },
     {
       "id": "component:curated-v2-n047-v2",
@@ -4240,7 +4286,9 @@
         "kept": "手机尺寸、位置、相机（局部近景 scale 1.6 → 全貌 scale 1.0 的关键帧）；锁屏上滑解锁、小组件弹出、App 从 Dock 展开进聊天的时间点与缓动；锁屏大字 12:59、壁纸、蓝色 App 和蓝色进度环；灰色小组件底和灰 Dock（retriage 未列为问题，保留）。",
         "changeLog": "/absolute/project"
       },
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": false
     },
     {
       "id": "component:curated-v2-r011-v2",
@@ -4372,7 +4420,9 @@
         "kept": "三行刷出顺序和插行动作、黑窗包入、窗口 rotateY 翻入、版本号 2.0→2.4 递增与箭头揭示、尺寸位置不动",
         "changeLog": "/absolute/project"
       },
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": true
     },
     {
       "id": "component:curated-v2-r017-v2",
@@ -4536,7 +4586,9 @@
         "kept": "窗口落下、正文淡出、结论淡入的时序与尺寸不动",
         "changeLog": "/absolute/project"
       },
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": true
     },
     {
       "id": "component:curated-v2-sp011-v2",
@@ -4691,7 +4743,9 @@
         "kept": "四格→“30+”落定",
         "changeLog": null
       },
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": true
     },
     {
       "id": "component:curated-v2-v037-v2",
@@ -4845,7 +4899,9 @@
         "kept": "三次 spring 轮换、入框放大/出框缩小模糊、对焦框呼吸 7%、深底居中构图和时长全部不变。右侧中文词比 teammates 短，整体句子宽度约窄 13%（flex 自动居中）。",
         "changeLog": "/absolute/project"
       },
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": true
     },
     {
       "id": "component:curated-v2-x014-v2",
@@ -5017,7 +5073,9 @@
         "kept": "团队卡从左栏弹出到中央、背景模糊、收回左栏的路径与时间表（timelines/X014.json 未改）；报告淡入时间、滚动节奏（逐帧 cue 不变，只按字号等比）、光标上下移动时间表；左栏布局与文字；蓝色成员名、蓝色项目符（原版的强调方式）。",
         "changeLog": "/absolute/project"
       },
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": false
     },
     {
       "id": "component:curated-v2-x015-v2",
@@ -5176,7 +5234,9 @@
         "kept": "三张竖卡依次入场、两次叠化换卡、结尾总览淡入的时间线（timelines/X015.json）和卡片位置不变；蓝色图标、蓝色波形线保留。",
         "changeLog": "/absolute/project"
       },
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": false
     },
     {
       "id": "component:curated-v2-x032-v2",
@@ -5326,7 +5386,9 @@
         "kept": "手机侧移，右侧两行依次出现",
         "changeLog": null
       },
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": true
     },
     {
       "id": "component:curated-v2-x037-v2",
@@ -5495,7 +5557,9 @@
         "kept": "叠放 → 四格的逐帧运动数据（X037-motion.json）、圆角、阴影、尺寸全部不变。",
         "changeLog": "/absolute/project"
       },
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": false
     },
     {
       "id": "component:news-keyword-match-cut",
@@ -5677,7 +5741,9 @@
           "image-comparison"
         ]
       },
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": true
     },
     {
       "id": "component:screen-camera-cam01",
@@ -5831,7 +5897,9 @@
           "prompt-reading"
         ]
       },
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": false
     },
     {
       "id": "component:screen-camera-cam02",
@@ -5985,7 +6053,9 @@
           "prompt-reading"
         ]
       },
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": false
     },
     {
       "id": "component:screen-camera-cam03",
@@ -6139,7 +6209,9 @@
           "prompt-reading"
         ]
       },
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": false
     },
     {
       "id": "component:screen-camera-cam04",
@@ -6290,7 +6362,9 @@
           "prompt-reading"
         ]
       },
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": false
     },
     {
       "id": "component:screen-camera-cam05",
@@ -6444,7 +6518,9 @@
           "prompt-reading"
         ]
       },
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": false
     },
     {
       "id": "component:interaction-news-brush",
@@ -6591,7 +6667,9 @@
           "prompt-reading"
         ]
       },
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": false
     },
     {
       "id": "component:interaction-news-spotlight",
@@ -6740,7 +6818,9 @@
           "frosted-focus"
         ]
       },
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": false
     },
     {
       "id": "component:interaction-codex-full",
@@ -6886,7 +6966,9 @@
           "prompt-reading"
         ]
       },
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": true
     },
     {
       "id": "component:interaction-wechat",
@@ -7032,7 +7114,9 @@
           "device-demo"
         ]
       },
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": true
     },
     {
       "id": "component:new30-op03",
@@ -7185,7 +7269,9 @@
       "reviewKind": "registered",
       "reviewStatus": "keep",
       "status": "keep",
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": false
     },
     {
       "id": "component:new30-op09",
@@ -7338,7 +7424,9 @@
       "reviewKind": "registered",
       "reviewStatus": "keep",
       "status": "keep",
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": false
     },
     {
       "id": "component:new30-op10",
@@ -7492,7 +7580,9 @@
       "reviewKind": "registered",
       "reviewStatus": "keep",
       "status": "keep",
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": false
     },
     {
       "id": "component:new30-rc01",
@@ -7649,7 +7739,9 @@
       "reviewKind": "registered",
       "reviewStatus": "keep",
       "status": "keep",
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": false
     },
     {
       "id": "component:new30-rc02",
@@ -7806,7 +7898,9 @@
       "reviewKind": "registered",
       "reviewStatus": "keep",
       "status": "keep",
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": false
     },
     {
       "id": "component:new30-rc04",
@@ -7963,7 +8057,9 @@
       "reviewKind": "registered",
       "reviewStatus": "keep",
       "status": "keep",
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": false
     },
     {
       "id": "component:new30-hd02",
@@ -8117,7 +8213,9 @@
       "reviewKind": "registered",
       "reviewStatus": "keep",
       "status": "keep",
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": true
     },
     {
       "id": "component:new30-hd03",
@@ -8274,7 +8372,9 @@
       "reviewKind": "registered",
       "reviewStatus": "keep",
       "status": "keep",
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": false
     },
     {
       "id": "component:ep109-selected-01",
@@ -8428,7 +8528,9 @@
         "reuseBoundary": "Public independent source snapshot; materialize media declared in library/media-manifest.json."
       },
       "collectionId": "ep109-selected-20261006",
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": false
     },
     {
       "id": "component:ep109-selected-02",
@@ -8585,7 +8687,9 @@
         "reuseBoundary": "Public independent source snapshot; materialize media declared in library/media-manifest.json."
       },
       "collectionId": "ep109-selected-20261006",
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": true
     },
     {
       "id": "component:ep109-selected-03",
@@ -8744,7 +8848,9 @@
         "reuseBoundary": "Public independent source snapshot; materialize media declared in library/media-manifest.json."
       },
       "collectionId": "ep109-selected-20261006",
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": false
     },
     {
       "id": "component:ep109-selected-04",
@@ -8901,7 +9007,9 @@
         "reuseBoundary": "Public independent source snapshot; materialize media declared in library/media-manifest.json."
       },
       "collectionId": "ep109-selected-20261006",
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": false
     },
     {
       "id": "component:ep109-selected-06",
@@ -9059,7 +9167,9 @@
         "reuseBoundary": "Public independent source snapshot; materialize media declared in library/media-manifest.json."
       },
       "collectionId": "ep109-selected-20261006",
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": true
     },
     {
       "id": "component:ep102-selected-01",
@@ -9213,7 +9323,9 @@
         "compositionId": "EP102-Selected-01",
         "reuseBoundary": "Exact scene snapshot. Adapt copy, assets and cues in a separate project and inspect rendered output."
       },
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": false
     },
     {
       "id": "component:ep102-selected-02",
@@ -9366,7 +9478,9 @@
         "compositionId": "EP102-Selected-02",
         "reuseBoundary": "Exact scene snapshot. Adapt copy, assets and cues in a separate project and inspect rendered output."
       },
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": false
     },
     {
       "id": "component:ep102-selected-03",
@@ -9519,7 +9633,9 @@
         "compositionId": "EP102-Selected-03",
         "reuseBoundary": "Exact scene snapshot. Adapt copy, assets and cues in a separate project and inspect rendered output."
       },
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": false
     },
     {
       "id": "component:ep102-selected-04",
@@ -9670,7 +9786,9 @@
         "compositionId": "EP102-Selected-04",
         "reuseBoundary": "Exact scene snapshot. Adapt copy, assets and cues in a separate project and inspect rendered output."
       },
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": false
     },
     {
       "id": "component:ep102-selected-05",
@@ -9823,7 +9941,9 @@
         "compositionId": "EP102-Selected-05",
         "reuseBoundary": "Exact scene snapshot. Adapt copy, assets and cues in a separate project and inspect rendered output."
       },
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": false
     },
     {
       "id": "component:ep102-selected-06",
@@ -9978,7 +10098,9 @@
         "compositionId": "EP102-Selected-06",
         "reuseBoundary": "Exact scene snapshot. Adapt copy, assets and cues in a separate project and inspect rendered output."
       },
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": true
     },
     {
       "id": "component:ep102-selected-07",
@@ -10133,7 +10255,9 @@
         "compositionId": "EP102-Selected-07",
         "reuseBoundary": "Exact scene snapshot. Adapt copy, assets and cues in a separate project and inspect rendered output."
       },
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": false
     },
     {
       "id": "component:library-new10-n043",
@@ -10275,7 +10399,9 @@
         "note": "Full project snapshot may include unused branches; check the selected composition."
       },
       "isNew": false,
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": false
     },
     {
       "id": "clip:aa0612eb-9d33-484d-9d74-869f4c6fa265",
@@ -10395,7 +10521,9 @@
         "note": "Full project snapshot may include unused branches; check the selected composition."
       },
       "isNew": false,
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": false
     },
     {
       "id": "component:ep107-selected-03",
@@ -10530,7 +10658,9 @@
         "note": "Full project snapshot may include unused branches; check the selected composition."
       },
       "isNew": false,
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": true
     },
     {
       "id": "combined-remake:SP014",
@@ -10692,7 +10822,9 @@
         "/api/design-source/8bb53d609f15ba3efd405479"
       ],
       "isNew": false,
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": false
     },
     {
       "id": "component:motion-source-7056fea710f9cc93",
@@ -10806,7 +10938,9 @@
         "note": "Full project snapshot may include unused branches; check the selected composition."
       },
       "isNew": false,
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": true
     },
     {
       "id": "component:library-new10-n002",
@@ -10932,7 +11066,9 @@
         "note": "Full project snapshot may include unused branches; check the selected composition."
       },
       "isNew": false,
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": true
     },
     {
       "id": "component:library-new10-n003",
@@ -11079,7 +11215,9 @@
         "note": "Full project snapshot may include unused branches; check the selected composition."
       },
       "isNew": false,
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": true
     },
     {
       "id": "component:library-new10-n004",
@@ -11261,7 +11399,9 @@
         "/api/design-source/7986dba0cc5039b1d159a2b1"
       ],
       "isNew": false,
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": false
     },
     {
       "id": "component:library-new10-n007",
@@ -11409,7 +11549,9 @@
         "note": "Full project snapshot may include unused branches; check the selected composition."
       },
       "isNew": false,
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": false
     },
     {
       "id": "component:library-new10-n010",
@@ -11580,7 +11722,9 @@
         "note": "Full project snapshot may include unused branches; check the selected composition."
       },
       "isNew": false,
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": false
     },
     {
       "id": "component:library-new10-n026",
@@ -11758,7 +11902,9 @@
         "/api/design-source/7986dba0cc5039b1d159a2b1"
       ],
       "isNew": false,
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": true
     },
     {
       "id": "component:library-new10-n030",
@@ -11919,7 +12065,9 @@
         "note": "Full project snapshot may include unused branches; check the selected composition."
       },
       "isNew": false,
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": true
     },
     {
       "id": "component:library-new10-n037",
@@ -12068,7 +12216,9 @@
         "note": "Full project snapshot may include unused branches; check the selected composition."
       },
       "isNew": false,
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": true
     },
     {
       "id": "component:library-new10-x002",
@@ -12249,7 +12399,9 @@
         "/api/design-source/7986dba0cc5039b1d159a2b1"
       ],
       "isNew": false,
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": false
     },
     {
       "id": "component:library-new10-x010",
@@ -12386,7 +12538,9 @@
         "note": "Full project snapshot may include unused branches; check the selected composition."
       },
       "isNew": false,
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": true
     },
     {
       "id": "component:library-new10-x023",
@@ -12521,7 +12675,9 @@
         "note": "Full project snapshot may include unused branches; check the selected composition."
       },
       "isNew": false,
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": true
     },
     {
       "id": "component:library-new10-x040",
@@ -12691,7 +12847,9 @@
         "note": "Full project snapshot may include unused branches; check the selected composition."
       },
       "isNew": false,
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": false
     },
     {
       "id": "component:library-new10-x043",
@@ -12828,7 +12986,9 @@
         "note": "Full project snapshot may include unused branches; check the selected composition."
       },
       "isNew": false,
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": true
     },
     {
       "id": "clip:ep99-selected-s05",
@@ -12955,7 +13115,9 @@
         "note": "Full project snapshot may include unused branches; check the selected composition."
       },
       "isNew": false,
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": false
     },
     {
       "id": "component:ep107-selected-02",
@@ -13217,7 +13379,9 @@
         "/api/design-source/1269bc11662e9a76ba6c5a3c"
       ],
       "isNew": false,
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": true
     },
     {
       "id": "component:ep107-selected-05",
@@ -13352,7 +13516,9 @@
         "note": "Full project snapshot may include unused branches; check the selected composition."
       },
       "isNew": false,
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": true
     },
     {
       "id": "combined-remake:SP013",
@@ -13495,7 +13661,9 @@
         "note": "Full project snapshot may include unused branches; check the selected composition."
       },
       "isNew": false,
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": false
     },
     {
       "id": "combined-remake:SP022",
@@ -13949,7 +14117,9 @@
         "/api/design-source/07b67307c0357e8b0f2f6562"
       ],
       "isNew": false,
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": false
     },
     {
       "id": "component:library-legacy81-b002",
@@ -14072,7 +14242,9 @@
         "note": "Full project snapshot may include unused branches; check the selected composition."
       },
       "isNew": false,
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": true
     },
     {
       "id": "component:library-legacy81-b019",
@@ -14249,7 +14421,9 @@
         "note": "Full project snapshot may include unused branches; check the selected composition."
       },
       "isNew": false,
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": false
     },
     {
       "id": "component:library-legacy81-b044",
@@ -14406,7 +14580,9 @@
         "note": "Full project snapshot may include unused branches; check the selected composition."
       },
       "isNew": false,
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": false
     },
     {
       "id": "component:library-legacy81-b070",
@@ -14585,7 +14761,9 @@
         "note": "Full project snapshot may include unused branches; check the selected composition."
       },
       "isNew": false,
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": true
     },
     {
       "id": "component:library-legacy81-b072",
@@ -14752,7 +14930,9 @@
         "/api/design-source/9bd74a87420db26906a9e1e3"
       ],
       "isNew": false,
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": false
     },
     {
       "id": "component:library-legacy81-c001",
@@ -14874,7 +15054,9 @@
         "note": "Full project snapshot may include unused branches; check the selected composition."
       },
       "isNew": false,
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": true
     },
     {
       "id": "component:library-legacy81-c005",
@@ -15011,7 +15193,9 @@
         "note": "Full project snapshot may include unused branches; check the selected composition."
       },
       "isNew": false,
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": true
     },
     {
       "id": "component:library-legacy81-r036",
@@ -15147,7 +15331,9 @@
         "note": "Full project snapshot may include unused branches; check the selected composition."
       },
       "isNew": false,
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": true
     },
     {
       "id": "component:library-legacy81-r038",
@@ -15295,7 +15481,9 @@
         "note": "Full project snapshot may include unused branches; check the selected composition."
       },
       "isNew": false,
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": false
     },
     {
       "id": "component:library-legacy81-r041",
@@ -15446,7 +15634,9 @@
         "note": "Full project snapshot may include unused branches; check the selected composition."
       },
       "isNew": false,
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": false
     },
     {
       "id": "component:library-legacy81-r044",
@@ -15591,7 +15781,9 @@
         "note": "Full project snapshot may include unused branches; check the selected composition."
       },
       "isNew": false,
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": false
     },
     {
       "id": "component:library-legacy81-r045",
@@ -15726,7 +15918,9 @@
         "note": "Full project snapshot may include unused branches; check the selected composition."
       },
       "isNew": false,
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": false
     },
     {
       "id": "component:library-legacy81-r052",
@@ -15890,7 +16084,9 @@
         "note": "Full project snapshot may include unused branches; check the selected composition."
       },
       "isNew": false,
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": false
     },
     {
       "id": "component:library-legacy81-t05",
@@ -16030,7 +16226,9 @@
         "note": "Full project snapshot may include unused branches; check the selected composition."
       },
       "isNew": false,
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": true
     },
     {
       "id": "component:library-legacy81-t08",
@@ -16151,7 +16349,9 @@
         "note": "Full project snapshot may include unused branches; check the selected composition."
       },
       "isNew": false,
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": true
     },
     {
       "id": "component:library-legacy81-w01",
@@ -16273,7 +16473,9 @@
         "note": "Full project snapshot may include unused branches; check the selected composition."
       },
       "isNew": false,
-      "access": "public"
+      "access": "public",
+      "aspectSupport": "16:9",
+      "pipSafe": true
     }
   ],
   "matchingConcepts": {
@@ -17073,5 +17275,120 @@
     "libraryVisibility": "visible-at-tail",
     "source": "Current Skill visual-usage registry; original 44, user archive 51, superseded 19",
     "registryRevision": "user-archive-51-20261012"
-  }
+  },
+  "dualAspectKit": [
+    {
+      "id": "kit:HeroTitleCard",
+      "symbol": "HeroTitleCard",
+      "title": "双画幅开场/章节主标题卡",
+      "description": "自动适配 16:9 与 9:16 L 型安全区（自动预留品牌角标与 196×196 圆框画中画空间）",
+      "aspectSupport": "both",
+      "pipSafe": true,
+      "sourcePath": "skills/favorcut-video/templates/component-kit/src/kit/layouts.tsx",
+      "keywords": [
+        "标题",
+        "开场",
+        "章节",
+        "封面",
+        "总结",
+        "金句",
+        "hero",
+        "title"
+      ]
+    },
+    {
+      "id": "kit:StageSplit",
+      "symbol": "StageSplit",
+      "title": "双画幅主副分区容器（横屏左右 / 竖屏上下）",
+      "description": "16:9 自动左右双栏，9:16 自动重排为安全区内上下结构，原生避让抖音右侧互动列与底栏",
+      "aspectSupport": "both",
+      "pipSafe": true,
+      "sourcePath": "skills/favorcut-video/templates/component-kit/src/kit/layouts.tsx",
+      "keywords": [
+        "分屏",
+        "左右",
+        "上下",
+        "布局",
+        "演示",
+        "图文",
+        "split",
+        "layout"
+      ]
+    },
+    {
+      "id": "kit:ThreePointsDeck",
+      "symbol": "ThreePointsDeck",
+      "title": "双画幅三要点卡片组",
+      "description": "16:9 三列横向排布、9:16 纵向堆叠，自动避让 196×196 圆框与底部字幕",
+      "aspectSupport": "both",
+      "pipSafe": true,
+      "sourcePath": "skills/favorcut-video/templates/component-kit/src/kit/layouts.tsx",
+      "keywords": [
+        "要点",
+        "清单",
+        "列表",
+        "步骤",
+        "三个",
+        "卡片",
+        "points",
+        "deck"
+      ]
+    },
+    {
+      "id": "kit:CompareCards",
+      "symbol": "CompareCards",
+      "title": "双画幅前后/方案对比卡",
+      "description": "16:9 双列对照、9:16 上下对照，科技蓝高亮推荐项",
+      "aspectSupport": "both",
+      "pipSafe": true,
+      "sourcePath": "skills/favorcut-video/templates/component-kit/src/kit/layouts.tsx",
+      "keywords": [
+        "对比",
+        "比较",
+        "前后",
+        "优缺点",
+        "vs",
+        "compare",
+        "cards"
+      ]
+    },
+    {
+      "id": "kit:MetricCallout",
+      "symbol": "MetricCallout",
+      "title": "双画幅大数字指标强调卡",
+      "description": "突出单一核心数据/百分比/倍数，附说明与对比徽标，双画幅安全区居中",
+      "aspectSupport": "both",
+      "pipSafe": true,
+      "sourcePath": "skills/favorcut-video/templates/component-kit/src/kit/layouts.tsx",
+      "keywords": [
+        "数字",
+        "数据",
+        "指标",
+        "百分比",
+        "价格",
+        "倍数",
+        "metric",
+        "callout"
+      ]
+    },
+    {
+      "id": "kit:TerminalShowcase",
+      "symbol": "TerminalShowcase",
+      "title": "双画幅深色命令行/代码展示窗",
+      "description": "MacWindow 深色终端逐行高亮，9:16 自动收窄宽度避让右侧 170px 互动按钮列",
+      "aspectSupport": "both",
+      "pipSafe": true,
+      "sourcePath": "skills/favorcut-video/templates/component-kit/src/kit/layouts.tsx",
+      "keywords": [
+        "代码",
+        "终端",
+        "命令",
+        "脚本",
+        "配置",
+        "terminal",
+        "code",
+        "cli"
+      ]
+    }
+  ]
 }

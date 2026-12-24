@@ -148,6 +148,52 @@ class CorePipelineTests(unittest.TestCase):
             ]:
                 self.assertTrue((ep_dir / rel).is_file(), f'Missing scaffolded file: {rel}')
 
+    def test_catalog_aspect_and_pip_safe_filters(self):
+        out_pip = json.loads(
+            subprocess.check_output(
+                [sys.executable, str(ROOT / 'scripts/catalog.py'), '--aspect', '16:9', '--pip-safe', '--limit', '10'],
+                text=True,
+            )
+        )
+        self.assertGreater(out_pip['count'], 0)
+        self.assertTrue(all(e.get('pipSafe') is True and e.get('aspectSupport') == '16:9' for e in out_pip['entries']))
+
+        out_vert = json.loads(
+            subprocess.check_output(
+                [sys.executable, str(ROOT / 'scripts/catalog.py'), '--aspect', '9:16', '--query', '对比', '--limit', '5'],
+                text=True,
+            )
+        )
+        self.assertIn('dualAspectKit', out_vert)
+        symbols = [k['symbol'] for k in out_vert['dualAspectKit']]
+        self.assertIn('CompareCards', symbols)
+
+    def test_recipe_deflicker_and_web_capture_loader(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            raw_mp4 = Path(tmp) / 'raw.mp4'
+            clean_mp4 = Path(tmp) / 'clean.mp4'
+            subprocess.run(
+                [
+                    'ffmpeg', '-y', '-v', 'error',
+                    '-f', 'lavfi', '-i', 'color=c=0x19191C:s=320x240:r=30:d=1.0',
+                    '-c:v', 'libx264', '-pix_fmt', 'yuv420p', str(raw_mp4),
+                ],
+                check=True,
+            )
+            subprocess.run(
+                [sys.executable, str(ROOT / 'recipes/digital-human/deflicker.py'), '--in', str(raw_mp4), '--out', str(clean_mp4)],
+                check=True,
+            )
+            self.assertTrue(clean_mp4.is_file() and clean_mp4.stat().st_size > 500)
+
+        spec = importlib.util.spec_from_file_location('web_capture', ROOT / 'recipes/web-capture/capture.py')
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        ns = type('Args', (), {'config': ROOT / 'recipes/web-capture/targets.example.json', 'url': ''})()
+        targets = mod.load_targets(ns)
+        self.assertEqual(len(targets), 2)
+        self.assertEqual(targets[0]['name'], 'favorcut_repo')
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -26,3 +26,5 @@ jobs:
       - run: python scripts/check_public_text.py --pattern '/[U]sers/[A-Za-z0-9][A-Za-z0-9._-]*'
       - run: npm run build
         working-directory: apps/library
+      - run: node --test tests/reference-added-metadata.test.mjs
+        working-directory: apps/library

@@ -13,6 +13,8 @@ def main():
  for name in ['episode','id','query','scene-type','use','source','collection','kind','project-root']:
   p.add_argument('--'+name,default='' if name=='query' else None)
  p.add_argument('--with',dest='modifiers',action='append',default=[])
+ p.add_argument('--aspect',choices=['16:9','9:16','both'],default=None,help='Filter by aspect ratio support (16:9, 9:16, both)')
+ p.add_argument('--pip-safe',action='store_true',help='Only return components safe for 196x196 circular PiP overlay')
  p.add_argument('--access',choices=['all','public','installed'],default='all');p.add_argument('--limit',type=int,default=3);p.add_argument('--full',action='store_true');p.add_argument('--list',action='store_true');p.add_argument('--status',choices=['keep','archived','optional','drop','all'],default='keep')
  args=p.parse_args();root=Path(args.project_root).resolve() if args.project_root else ROOT
  if args.limit<1:p.error('--limit must be positive')
@@ -37,6 +39,8 @@ def main():
  if args.episode:rows=[e for e in rows if args.episode in str(e.get('episodeId','')) or args.episode in str(e.get('collectionId',''))]
  if args.access=='public':rows=[e for e in rows if not e.get('sourceAvailability',{}).get('authRequired')]
  if args.access=='installed':rows=[e for e in rows if e.get('sourceAvailability',{}).get('available',True)]
+ if args.aspect:rows=[e for e in rows if e.get('aspectSupport','16:9') in {args.aspect,'both'}]
+ if args.pip_safe:rows=[e for e in rows if e.get('pipSafe') is True]
  if args.query:rows=rank_references(root,rows,args.query,args.scene_type)
  else:rows=[dict(e,matching=match_metadata(root,e)) for e in rows]
  if args.use:rows=[e for e in rows if args.use in e.get('matching',{}).get('useIds',[])]
@@ -44,11 +48,20 @@ def main():
  by_id={e.get('referenceId') or e['id']:e for e in data['items']};output=[]
  for row in rows[:args.limit]:
   item=by_id[row['id']]
-  result=item.copy() if args.full else {k:item.get(k) for k in ['id','label','title','reusability','previews','sources']}
+  result=item.copy() if args.full else {k:item.get(k) for k in ['id','label','title','aspectSupport','pipSafe','reusability','previews','sources']}
   result['matching']=row['matching'];result['sourceFiles']=row.get('sourceFiles',[])
   for key in ['sourceAvailability','sourcePackage','projectRoot','entryPoint','publicDir','earlyAccess']:
    if key in row:result[key]=row[key]
   result['candidateId']=row['id'];output.append(result)
- print(json.dumps({'catalogRevision':normalized['catalogRevision'],'count':len(rows),'returned':len(output),'entries':output},ensure_ascii=False,indent=2))
+ payload={'catalogRevision':normalized['catalogRevision'],'count':len(rows),'returned':len(output),'entries':output}
+ if args.aspect in {'9:16','both'}:
+  kit_rows=data.get('dualAspectKit',[])
+  if args.pip_safe:kit_rows=[k for k in kit_rows if k.get('pipSafe') is True]
+  if args.query:
+   tokens=[t for t in args.query.casefold().split() if t]
+   matched=[k for k in kit_rows if any(t in json.dumps(k,ensure_ascii=False).casefold() for t in tokens)]
+   kit_rows=matched or kit_rows
+  payload['dualAspectKit']=kit_rows[:args.limit]
+ print(json.dumps(payload,ensure_ascii=False,indent=2))
  if args.id and not output:p.exit(1,'Reference is not in the requested active collection. Inspect library/history.json for historical identities.\n')
 if __name__=='__main__':main()

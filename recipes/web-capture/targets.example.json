@@ -1,0 +1,18 @@
+{
+  "targets": [
+    {
+      "name": "favorcut_repo",
+      "url": "https://github.com/FavorPan/favorcut",
+      "viewport": { "width": 1200, "height": 900 },
+      "scrolls": [0, 850],
+      "extract_imgs": false
+    },
+    {
+      "name": "remotion_home",
+      "url": "https://www.remotion.dev/",
+      "viewport": { "width": 1200, "height": 900 },
+      "scrolls": [0],
+      "extract_imgs": true
+    }
+  ]
+}

@@ -20,6 +20,7 @@ This repository contains **FavorCut**, an open-source AI video production workfl
 
 ## Useful Commands
 
-- Search components: `python3 scripts/catalog.py --query "<visual action>" --limit 5`
-- Start local visual library: `python3 scripts/library_server.py --port 3061`
-- Local word-level ASR: `python3 scripts/asr_transcribe.py <audio.wav> --model small --language zh`
+- Search components: `python3.11 scripts/catalog.py --query "<visual action>" --limit 5` (supports `--aspect 16:9|9:16|both` and `--pip-safe`)
+- Start local visual library: `python3.11 scripts/library_server.py --port 3061`
+- Local word-level ASR: `python3.11 scripts/asr_transcribe.py <audio.wav> --model small --language zh`
+- Local episode pipeline: `python3.11 scripts/ep.py init|master|timing|render|qa`
